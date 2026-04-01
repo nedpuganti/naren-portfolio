@@ -1,0 +1,152 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.boot {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.boot__window {
+  width: min(100%, 30rem);
+  animation: boot-in 500ms var(--ease-out) both;
+}
+
+.boot__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.boot__mark {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #c6f432;
+  color: #0b0d12;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.04em;
+}
+
+.boot__who {
+  display: grid;
+  gap: 2px;
+
+  strong {
+    color: #eef1f6;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+
+  span {
+    color: #8a93a3;
+    font-size: 11.5px;
+  }
+}
+
+/* Each line fades in, then its "…" turns into a tick. Purely cosmetic:
+   the data arrives in one request. */
+.boot__log li {
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  animation: boot-line 300ms ease forwards;
+  animation-delay: calc(var(--i) * 240ms + 120ms);
+}
+
+.boot__state {
+  display: inline-grid;
+  width: 1ch;
+
+  > span {
+    grid-area: 1 / 1;
+  }
+}
+
+.boot__wait {
+  color: #5d6575;
+  animation: boot-hide 1ms forwards;
+  animation-delay: calc(var(--i) * 240ms + 420ms);
+}
+
+.boot__done {
+  opacity: 0;
+  animation: boot-show 1ms forwards;
+  animation-delay: calc(var(--i) * 240ms + 420ms);
+}
+
+.boot__bar {
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+
+  span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 38%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, #c6f432);
+    animation: boot-sweep 1.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  }
+}
+
+@keyframes boot-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+@keyframes boot-line {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes boot-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes boot-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes boot-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(270%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot__window,
+  .boot__log li,
+  .boot__bar span {
+    animation: none;
+    opacity: 1;
+  }
+
+  .boot__wait {
+    animation: none;
+  }
+
+  .boot__done {
+    display: none;
+  }
+}

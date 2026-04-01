@@ -1,0 +1,35 @@
+<main class="offline">
+  <p class="offline__brand"><span class="offline__mark mono">ne</span> Naren Edpuganti</p>
+
+  <section class="term term--warn offline__window" role="alert" aria-live="polite">
+    <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>narenedpuganti.com — api status</span></div>
+    <div class="term__body">
+      <p class="term__kicker">{{ retrying() ? 'reconnecting' : 'api offline' }}</p>
+      <h1 class="term__title">The portfolio is taking a short break.</h1>
+      <p class="term__copy">
+        Projects, experience and the AI assistant load live from an API, and it didn’t answer just now.
+        It’s usually back within a minute.
+      </p>
+
+      <div class="term__log">
+        <div><span class="dim">$</span> GET /api/portfolio</div>
+        <div class="err">✕ {{ portfolioData.error() || 'no response' }}</div>
+        @if (attempts() > 0) {
+          <div class="dim">↻ retried {{ attempts() }}×</div>
+        }
+        @if (retrying()) {
+          <div class="ok">… trying again</div>
+        } @else {
+          <div class="dim">next automatic retry in {{ countdown() }}s</div>
+        }
+      </div>
+
+      <div class="term__actions">
+        <button class="button button--primary" type="button" [disabled]="retrying()" (click)="retry()">
+          {{ retrying() ? 'Trying…' : 'Try again now' }}
+        </button>
+        <a class="button" href="assets/Naren_Edpuganti_CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </section>
+</main>

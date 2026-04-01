@@ -1,0 +1,87 @@
+@let profile = portfolioData.profile();
+
+@if (study(); as item) {
+  <article class="page-section case-study">
+    <header class="page-head">
+      <span class="eyebrow">{{ item.eyebrow }}</span>
+      <h1 class="h-display">{{ item.title }}</h1>
+      <p class="lede">{{ item.summary }}</p>
+    </header>
+
+    <section class="cs-goal panel" appReveal>
+      <p class="kicker">the goal</p>
+      <p class="cs-goal__text">{{ item.goal }}</p>
+    </section>
+
+    <!-- Shown only once real, shareable outcomes are added to case-studies.data.ts. -->
+    @if (item.outcomes.length) {
+      <section class="cs-outcomes" appReveal aria-labelledby="outcomes-title">
+        <h2 id="outcomes-title" class="h-section">Outcomes</h2>
+        <div class="stat-strip">
+          @for (outcome of item.outcomes; track outcome.label) {
+            <div class="stat-strip__item">
+              <span class="stat-strip__value">{{ outcome.value }}</span>
+              <span class="stat-strip__label">{{ outcome.label }}</span>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="cs-built" aria-labelledby="built-title">
+      <h2 id="built-title" class="h-section" appReveal>What I built</h2>
+      <div class="cs-built__grid">
+        @for (part of item.built; track part.title; let index = $index) {
+          <article class="cs-part panel" appReveal [revealDelay]="(index % 3) * 70" appSpotlight>
+            <span class="icon-badge" aria-hidden="true"><app-tech-logo [logo]="part.icon" /></span>
+            <h3>{{ part.title }}</h3>
+            <p>{{ part.text }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="cs-choices" appReveal aria-labelledby="choices-title">
+      <h2 id="choices-title" class="h-section">Key choices</h2>
+      <ol class="cs-choices__list">
+        @for (choice of item.choices; track choice; let index = $index) {
+          <li>
+            <span class="cs-choices__index mono">0{{ index + 1 }}</span>
+            <span>{{ choice }}</span>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section class="cs-stack" appReveal aria-labelledby="stack-title">
+      <h2 id="stack-title" class="kicker">stack</h2>
+      <ul>
+        @for (tech of item.stack; track tech) {
+          <li class="tag"><app-tech-logo [tech]="tech" />{{ tech }}</li>
+        }
+      </ul>
+    </section>
+
+    <div class="cs-cta panel" appReveal>
+      <div>
+        <h2 class="h-section">Want the details?</h2>
+        <p class="lede">Ask my AI about any part of the platform, or get in touch.</p>
+      </div>
+      <div class="cs-cta__actions">
+        <button type="button" class="button button--primary button--lg" (click)="drawer.open()">Ask my AI</button>
+        @if (profile.email) {
+          <a class="button button--lg" [href]="'mailto:' + profile.email">Email me</a>
+        }
+        <a class="button button--ghost button--lg" routerLink="/projects">All projects</a>
+      </div>
+    </div>
+  </article>
+} @else {
+  <section class="page-section">
+    <header class="page-head">
+      <span class="eyebrow">case study</span>
+      <h1 class="h-display">Not found.</h1>
+      <p class="lede">That case study doesn’t exist. <a routerLink="/projects">See all projects →</a></p>
+    </header>
+  </section>
+}

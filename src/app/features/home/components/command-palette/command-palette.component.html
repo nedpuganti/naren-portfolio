@@ -1,0 +1,63 @@
+@let profile = portfolioData.profile();
+
+<section class="palette" aria-labelledby="palette-title">
+  <div class="palette__chrome">
+    <span class="palette__dot" aria-hidden="true"></span>
+    <span class="palette__dot" aria-hidden="true"></span>
+    <span class="palette__dot" aria-hidden="true"></span>
+    <h2 id="palette-title" class="palette__title mono">ask-naren — AI assistant</h2>
+    <kbd class="palette__kbd mono">{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
+  </div>
+
+  <div class="palette__body">
+    <form class="palette__form" (submit)="submit($event)">
+      <label class="sr-only" for="palette-input">Ask anything about Naren's work</label>
+      <span class="palette__caret mono" aria-hidden="true">›</span>
+      <input
+        #promptInput
+        id="palette-input"
+        class="mono"
+        type="text"
+        autocomplete="off"
+        [value]="draft()"
+        [placeholder]="placeholder()"
+        [disabled]="chatState.loading()"
+        (input)="updateDraft($event)"
+      />
+      <button class="palette__send" type="submit" aria-label="Send question" [disabled]="chatState.loading() || !draft().trim()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </button>
+    </form>
+
+    <div class="palette__chips" role="group" aria-label="Suggested questions">
+      @for (chip of chips(); track chip.id) {
+        <button type="button" class="palette__chip mono" [disabled]="chatState.loading()" (click)="ask(chip.prompt)">{{ chip.label }}</button>
+      }
+    </div>
+
+    <div class="palette__output" [class.palette__output--chat]="hasConversation()">
+      @if (hasConversation()) {
+        <div class="palette__output-bar">
+          <span class="mono">conversation · {{ chatState.messages().length }} messages</span>
+          <button type="button" class="palette__clear mono" (click)="clear()">clear</button>
+        </div>
+        <app-chat-window [messages]="chatState.messages()" [typing]="chatState.loading()" />
+      } @else {
+        <div class="palette__intro">
+          <div class="palette__who">
+            <!-- 96px thumbnail for a 32px avatar (the full photo is ~115 KB). -->
+            <img src="assets/img/profile-sm.jpg" alt="" width="32" height="32" />
+            <span class="mono">
+              naren.ai ·
+              <span class="palette__status" [class.palette__status--off]="portfolioData.apiStatus() === 'offline'">grounded in portfolio data</span>
+            </span>
+          </div>
+          <p>
+            Hi, I'm {{ profile.firstName || 'Naren' }}'s AI assistant. Ask me about the platform he built, the apps he shipped or how he works. Pick a
+            question above or type your own.
+          </p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

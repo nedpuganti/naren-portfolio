@@ -1,0 +1,52 @@
+<dialog #dialog class="dialog" aria-labelledby="project-dialog-title" (close)="closed.emit()" (click)="onBackdropClick($event)">
+  @if (project(); as item) {
+    <article class="dialog__card">
+      <button type="button" class="dialog__close" aria-label="Close project details" (click)="dialog.close()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+
+      @if (item.previewImage) {
+        <div class="dialog__media">
+          <img [src]="item.previewImage" [alt]="item.title + ' preview'" />
+        </div>
+      }
+
+      <div class="dialog__body">
+        <p class="kicker">{{ item.category }} · {{ item.client }}@if (item.year) { · {{ item.year }}}</p>
+        <h2 id="project-dialog-title">{{ item.title }}</h2>
+        <p class="dialog__description">{{ item.longDescription }}</p>
+
+        <div class="dialog__facts">
+          @if (item.techStack.length) {
+            <section>
+              <h3 class="mono">stack</h3>
+              <div class="dialog__tags">
+                @for (tech of item.techStack; track tech) {
+                  <span class="tag"><app-tech-logo [tech]="tech" />{{ tech }}</span>
+                }
+              </div>
+            </section>
+          }
+          @if (item.industries.length) {
+            <section>
+              <h3 class="mono">industries</h3>
+              <div class="dialog__tags">
+                @for (industry of item.industries; track industry) {
+                  <span class="tag">{{ industry }}</span>
+                }
+              </div>
+            </section>
+          }
+        </div>
+
+        @if (item.links?.length) {
+          <div class="dialog__actions">
+            @for (link of item.links ?? []; track link.url) {
+              <a class="button button--primary" [href]="link.url" target="_blank" rel="noreferrer"><app-icon class="dialog__link-icon" [name]="linkIcon(link)" />{{ linkLabel(link) }} ↗</a>
+            }
+          </div>
+        }
+      </div>
+    </article>
+  }
+</dialog>

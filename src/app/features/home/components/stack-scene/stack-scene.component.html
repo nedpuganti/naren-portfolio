@@ -1,0 +1,28 @@
+<canvas #canvas class="stack-scene__canvas" aria-hidden="true"></canvas>
+
+<ol class="stack-scene__labels" aria-label="The stack, top to bottom">
+  @for (item of layers; track item.layer) {
+    <li #label class="stack-scene__label" [class.stack-scene__label--focused]="focused() === item.layer" [class.stack-scene__label--dimmed]="focused() !== null && focused() !== item.layer">
+      <button type="button" class="stack-scene__button" [attr.aria-pressed]="focused() === item.layer" (click)="toggleLayer(item.layer)">
+        <span class="stack-scene__dot" aria-hidden="true"></span>
+        <span class="stack-scene__title">{{ item.title }}</span>
+        <span class="stack-scene__detail mono">{{ item.detail }}</span>
+      </button>
+    </li>
+  }
+</ol>
+
+<!-- What Naren built at the focused layer. -->
+@if (focusedLayer(); as item) {
+  <aside class="stack-scene__card" aria-live="polite">
+    <p class="stack-scene__card-title">{{ item.title }}</p>
+    <p class="stack-scene__card-story">{{ item.story }}</p>
+    @if (isLink(item.link)) {
+      <a class="stack-scene__card-link mono" [routerLink]="item.link.path">{{ item.link.label }} →</a>
+    } @else {
+      <a class="stack-scene__card-link mono" routerLink="/projects" [queryParams]="item.link.queryParams">{{ item.link.label }} →</a>
+    }
+  </aside>
+}
+
+<p class="stack-scene__hint mono" aria-hidden="true">click a layer · scroll to walk through it · pulses are requests</p>

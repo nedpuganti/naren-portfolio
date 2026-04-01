@@ -1,0 +1,49 @@
+@let profile = portfolioData.profile();
+
+<section class="summary panel" aria-labelledby="summary-title">
+  <header class="summary__head">
+    <p class="kicker">short on time?</p>
+    <h2 id="summary-title" class="summary__title">The 30-second version.</h2>
+  </header>
+
+  <div class="summary__grid">
+    <div class="summary__col">
+      <h3 class="summary__label mono">looking for</h3>
+      <ul class="summary__list">
+        @for (line of lookingFor; track line) {
+          <li>{{ line }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="summary__col">
+      <h3 class="summary__label mono">proof</h3>
+      <ul class="summary__proof">
+        @for (item of proof; track item.text) {
+          <li>
+            <span class="icon-badge icon-badge--sm" aria-hidden="true"><app-icon [name]="item.icon" /></span>
+            <span>{{ item.text }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="summary__col">
+      <h3 class="summary__label mono">strongest at</h3>
+      <ul class="summary__skills">
+        @for (skill of topSkills(); track skill.name) {
+          <li>
+            <span>{{ skill.name }}</span>
+            <strong>{{ skill.rating }}<small>/10</small></strong>
+          </li>
+        }
+      </ul>
+      <div class="summary__actions">
+        <a class="button button--primary" [href]="profile.resumeHref" download><app-icon name="download" />Download CV</a>
+        @if (profile.email) {
+          <a class="button" [href]="'mailto:' + profile.email"><app-icon name="EM" />Email me</a>
+        }
+      </div>
+    </div>
+  </div>
+</section>

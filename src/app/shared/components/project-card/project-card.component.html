@@ -1,0 +1,57 @@
+@let item = project();
+
+<article class="project-card" [class.project-card--compact]="compact()">
+  <!-- Every card gets the same dark typographic cover so the grid reads as one set;
+       real screenshots live in the details dialog. -->
+  <div class="project-card__stage" [style.--tint]="tint()">
+    <div class="project-card__frame project-card__frame--text">
+      <span class="project-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="project-card__cover" aria-hidden="true">
+        <span class="project-card__cover-kicker mono">{{ item.category }}</span>
+        <svg class="project-card__cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          @for (d of iconPaths(); track $index) {
+            <path [attr.d]="d" />
+          }
+        </svg>
+        <span class="project-card__cover-note mono">
+          {{ item.previewImage ? 'screenshots in details →' : 'screens not shown · company policy' }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-card__body">
+    <p class="project-card__meta mono">
+      <span>{{ item.client }}</span>
+      @if (item.year) {
+        <span>{{ item.year }}</span>
+      }
+    </p>
+    <h3>
+      <button type="button" class="project-card__open" (click)="opened.emit(item)">{{ item.title }}</button>
+    </h3>
+    <p class="project-card__description">{{ item.shortDescription }}</p>
+
+    @if (item.techStack.length) {
+      <div class="project-card__stack">
+        @for (technology of visibleTech(); track technology) {
+          <span class="tag"><app-tech-logo [tech]="technology" />{{ technology }}</span>
+        }
+        @if (hiddenTechCount() > 0) {
+          <span class="tag project-card__more">+{{ hiddenTechCount() }}</span>
+        }
+      </div>
+    }
+
+    <div class="project-card__footer">
+      <span class="project-card__details mono" aria-hidden="true">Details →</span>
+      @for (link of item.links ?? []; track link.url) {
+        <a class="project-card__link" [href]="link.url" target="_blank" rel="noreferrer">
+          <app-icon class="project-card__link-icon" [name]="linkIcon(link)" />
+          {{ linkLabel(link.kind, link.label) }}
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
+      }
+    </div>
+  </div>
+</article>

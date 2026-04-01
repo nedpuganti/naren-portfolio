@@ -1,0 +1,30 @@
+@if (!portfolioData.loaded() && portfolioData.loading() && !portfolioData.hasFailed()) {
+  <main class="boot" aria-busy="true" aria-live="polite">
+    <h1 class="sr-only">Loading portfolio</h1>
+    <div class="term boot__window">
+      <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>narenedpuganti.com — starting</span></div>
+      <div class="term__body">
+        <div class="boot__brand">
+          <span class="boot__mark mono">ne</span>
+          <span class="boot__who">
+            <strong>Naren Edpuganti</strong>
+            <span class="mono">product &amp; platform engineer</span>
+          </span>
+        </div>
+
+        <ol class="term__log boot__log" aria-hidden="true">
+          @for (step of bootSteps; track step; let i = $index) {
+            <li [style.--i]="i">
+              <span class="boot__state"><span class="boot__wait">…</span><span class="boot__done ok">✓</span></span>
+              {{ step }}
+            </li>
+          }
+        </ol>
+
+        <div class="boot__bar" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+  </main>
+} @else {
+  <router-outlet />
+}

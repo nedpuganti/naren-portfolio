@@ -1,42 +1,17 @@
-import { Component, inject, OnInit, Renderer2 } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { PortfolioDataService } from './core/services/portfolio-data.service';
+import { ThemeService } from './core/services/theme.service';
+
 @Component({
-  selector: 'pfo-root',
-  template: `
-    <!-- Pre Load Starts -->
-    <div id="pre-load">
-      <div class="load-circle"></div>
-    </div>
-    <!-- Pre Load Ends -->
-    <router-outlet />
-  `,
-  styles: [],
+  selector: 'app-root',
   imports: [RouterOutlet],
-  host: {
-    '(window:resize)': 'onResize()'
-  }
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.scss'
 })
-export class AppComponent implements OnInit {
-  readonly renderer: Renderer2 = inject(Renderer2);
-
-  ngOnInit(): void {
-    this.initLoader();
-  }
-
-  onResize(): void {
-    this.renderer.setStyle(document.documentElement, 'height', `${window.innerHeight}px`);
-  }
-
-  initLoader(): void {
-    const preLoadElement = this.renderer.selectRootElement('#pre-load', true);
-    if (preLoadElement) {
-      this.renderer.setStyle(preLoadElement, 'transition', 'opacity 1s ease-in-out');
-      this.renderer.setStyle(preLoadElement, 'opacity', '1');
-
-      setTimeout(() => {
-        this.renderer.setStyle(preLoadElement, 'display', 'none');
-      }, 1000);
-    }
-  }
+export class AppComponent {
+  readonly themeService = inject(ThemeService);
+  readonly portfolioData = inject(PortfolioDataService);
+  readonly bootSteps = ['profile', 'projects', 'experience', 'skills & stack', 'AI assistant'];
 }

@@ -1,0 +1,68 @@
+<section class="page-section projects">
+  <header class="projects__head">
+    <span class="eyebrow">project atlas</span>
+    <h1 class="h-display">Things I’ve shipped.</h1>
+    <p class="lede">
+      Mobile apps in the App Store, retail dashboards, marketing sites, an AI assistant and the platform that runs them. Click any card for the full
+      story.
+    </p>
+    <p class="projects__policy mono">
+      Some work can't be shown, or is described without screenshots or names, because of company and client confidentiality policies.
+    </p>
+  </header>
+
+  <div class="projects__toolbar">
+    <div class="projects__filters" role="group" aria-label="Filter projects by category">
+      @for (filter of filters(); track filter.label) {
+        <button
+          type="button"
+          class="filter mono"
+          [class.filter--active]="activeFilter() === filter.label"
+          [attr.aria-pressed]="activeFilter() === filter.label"
+          (click)="setFilter(filter.label)"
+        >
+          {{ filter.label }} <span class="filter__count">{{ filter.count }}</span>
+        </button>
+      }
+    </div>
+
+    <label class="search">
+      <span class="sr-only">Search projects</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <input type="search" placeholder="Search by name, tech or industry" [value]="query()" (input)="updateQuery($event)" />
+    </label>
+  </div>
+
+  <p class="projects__count mono" aria-live="polite">
+    {{ visibleProjects().length }} {{ visibleProjects().length === 1 ? 'project' : 'projects' }}
+    @if (search.isLoading()) {
+      <span class="projects__status">· searching…</span>
+    } @else if (rankedByServer()) {
+      <span class="projects__status">· ranked by relevance</span>
+    }
+  </p>
+
+  @if (visibleProjects().length) {
+    <!-- Keeps heading levels in order for screen readers (h1 → h2 → the cards' h3). -->
+    <h2 class="sr-only">All projects</h2>
+    <div class="projects__grid">
+      @for (project of visibleProjects(); track project.id; let index = $index) {
+        @boundary {
+          <app-project-card [project]="project" appReveal [revealDelay]="(index % 3) * 70" (opened)="selected.set($event)" />
+        } @error {
+          <div class="term term--danger card-fallback" role="note">
+            <p class="term__kicker">render error</p>
+            <p class="term__copy">{{ project.title }} couldn’t be displayed.</p>
+          </div>
+        }
+      }
+    </div>
+  } @else {
+    <div class="projects__empty panel">
+      <p>Nothing matches “{{ query() }}”.</p>
+      <button type="button" class="button" (click)="clearSearch()">Show everything</button>
+    </div>
+  }
+</section>
+
+<app-project-dialog [project]="selected()" (closed)="selected.set(null)" />

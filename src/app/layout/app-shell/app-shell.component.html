@@ -1,0 +1,115 @@
+@let profile = portfolioData.profile();
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" [class.site-header--scrolled]="scrolled()" [class.site-header--open]="menuOpen()">
+  <div class="site-header__inner container">
+    <a class="brand" routerLink="/" aria-label="Naren Edpuganti, home">
+      <span class="brand__mark mono" aria-hidden="true">ne</span>
+      <span class="brand__name">{{ profile.name || 'Naren Edpuganti' }}</span>
+    </a>
+
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      @for (item of navItems; track item.href) {
+        <a class="site-nav__link" [routerLink]="item.href" routerLinkActive="site-nav__link--active">{{ item.label }}</a>
+      }
+    </nav>
+
+    <div class="site-header__actions">
+      <button
+        type="button"
+        class="icon-button"
+        [attr.aria-label]="themeService.resolvedTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+        (click)="toggleTheme()"
+      >
+        <app-icon [name]="themeService.resolvedTheme() === 'dark' ? 'LT' : 'DK'" />
+      </button>
+      <a class="button button--primary site-header__cta" routerLink="/contact">Hire me</a>
+      <button
+        type="button"
+        class="icon-button site-header__menu"
+        aria-controls="site-nav"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+        (click)="toggleMenu()"
+      >
+        <span class="hamburger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="progress" aria-hidden="true"><span [style.transform]="'scaleX(' + scrollProgress() + ')'"></span></div>
+
+<main id="main" class="site-main">
+  @boundary {
+    <router-outlet />
+  } @error (let error = $error, retry = $reset) {
+    <section class="page-crash container" role="alert">
+      <div class="term term--danger page-crash__window">
+        <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>narenedpuganti.com{{ url().split('?')[0] }} — error</span></div>
+        <div class="term__body">
+          <p class="term__kicker">something broke</p>
+          <h1 class="term__title">This page hit an error.</h1>
+          <p class="term__copy">The rest of the site still works. Try again, or head back home.</p>
+          @if (isDevMode) {
+            <pre class="term__log"><span class="err">✕ {{ error?.message ?? error }}</span></pre>
+          }
+          <div class="term__actions">
+            <button type="button" class="button button--primary button--lg" (click)="retry()">Try again</button>
+            <a class="button button--lg" routerLink="/">Go home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+</main>
+
+<button type="button" class="launcher" [class.launcher--visible]="showLauncher()" [attr.tabindex]="showLauncher() ? 0 : -1" (click)="openDrawer()">
+  <span class="launcher__pulse" aria-hidden="true"></span>
+  <span>Ask my AI</span>
+  <kbd class="mono">⌘K</kbd>
+</button>
+
+@if (drawerOpen()) {
+  <div class="drawer" role="dialog" aria-modal="true" aria-label="Ask Naren's AI assistant">
+    <button type="button" class="drawer__backdrop" aria-label="Close assistant" (click)="closeDrawer()"></button>
+    <div class="drawer__panel">
+      <div class="drawer__head">
+        <p class="kicker">ask anything</p>
+        <button type="button" class="icon-button" aria-label="Close assistant" (click)="closeDrawer()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      @boundary {
+        <app-command-palette class="drawer__palette" [shortcut]="false" [autofocus]="true" [fill]="true" />
+      } @error (let retry = $reset) {
+        <div class="term term--warn" role="alert">
+          <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>ask-naren — AI assistant</span></div>
+          <div class="term__body">
+            <p class="term__kicker">assistant offline</p>
+            <p class="term__copy">The assistant couldn’t load. You can still reach me directly.</p>
+            <div class="term__actions">
+              <button type="button" class="button button--primary" (click)="retry()">Try again</button>
+              @if (profile.email) {
+                <a class="button" [href]="'mailto:' + profile.email">Email me</a>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}
+
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <p class="mono">© {{ year }} {{ profile.name || 'Naren Edpuganti' }} · built with Angular + a GenAI assistant</p>
+    <div class="site-footer__links">
+      @for (link of profile.socialLinks; track link.url) {
+        <a [href]="link.url" target="_blank" rel="noreferrer"><app-icon [name]="link.iconLabel || 'external'" />{{ link.label }}</a>
+      }
+      <a [href]="profile.resumeHref" download><app-icon name="download" />Resume</a>
+    </div>
+  </div>
+</footer>

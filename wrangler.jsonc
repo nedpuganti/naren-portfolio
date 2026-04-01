@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "naren-portfolio",
+  // Lives in the personal "Naren" Cloudflare account. Pinned so a deploy can never land in another account.
+  "account_id": "35be49c0e0714e1339940f7e66c0f78c",
+  "compatibility_date": "2026-08-04",
+  "build": {
+    "command": "npm run build-prod"
+  },
+  "assets": {
+    "directory": "./dist/MyPortfolio/browser",
+    "not_found_handling": "single-page-application"
+  }
+}

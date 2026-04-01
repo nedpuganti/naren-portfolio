@@ -1,0 +1,271 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.palette {
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  /* The home hero makes this frosted glass so the particle scene glows through. */
+  background: var(--palette-bg, var(--bg-elevated));
+  backdrop-filter: var(--palette-backdrop, none);
+  box-shadow: 0 40px 120px var(--accent-glow);
+}
+
+.palette__chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.palette__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--surface-border-strong);
+}
+
+.palette__title {
+  margin-left: 10px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette__kbd {
+  margin-left: auto;
+  padding: 3px 8px;
+  border: 1px solid var(--surface-border-strong);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.palette__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.palette__form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 4px 14px;
+  border: 1px solid var(--surface-border-strong);
+  border-radius: 12px;
+  background: var(--palette-inset-bg, var(--bg-inset));
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+
+  &:focus-within {
+    border-color: var(--accent-text);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 14px;
+
+    &::placeholder {
+      color: var(--text-muted);
+    }
+  }
+}
+
+.palette__caret {
+  color: var(--accent-text);
+  font-size: 16px;
+}
+
+.palette__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+
+  &:hover:not(:disabled) {
+    transform: translateX(2px);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.palette__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.palette__chip {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--surface-border-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--chip-text);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.5;
+  }
+}
+
+.palette__output {
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  background: var(--palette-inset-bg, var(--bg-inset));
+}
+
+.palette__output--chat {
+  height: 380px;
+
+  app-chat-window {
+    display: block;
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+.palette__output-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 16px;
+  border-bottom: 1px solid var(--surface-border);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.palette__clear {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--bg-soft);
+    color: var(--text-primary);
+  }
+}
+
+.palette__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+
+  p {
+    color: var(--text-primary);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+}
+
+.palette__who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+
+  img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.palette__status::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 1px;
+  content: '';
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.palette__status--off::before {
+  background: var(--danger);
+  animation: none;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Side panel: the palette fills the panel's height and the conversation takes
+   all the space left, instead of the fixed 380px used on the home page. */
+:host(.palette-host--fill) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  .palette {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .palette__body {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .palette__output--chat {
+    flex: 1;
+    height: auto;
+    min-height: 260px;
+  }
+}

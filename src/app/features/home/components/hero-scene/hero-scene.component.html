@@ -1,0 +1,14 @@
+<canvas #canvas class="hero-scene__canvas" aria-hidden="true"></canvas>
+
+@if (ready()) {
+  <button type="button" class="hero-scene__caption mono" (click)="next()" [attr.aria-label]="'Background animation: ' + formation().label + '. Show the next shape.'">
+    <span class="hero-scene__steps" aria-hidden="true">
+      @for (step of steps; track step) {
+        <i [class.hero-scene__step--on]="step === index()"></i>
+      }
+    </span>
+    <span class="hero-scene__label">{{ formation().label }}</span>
+    <span class="hero-scene__detail">{{ formation().detail }}</span>
+    <span class="hero-scene__next" aria-hidden="true">→</span>
+  </button>
+}

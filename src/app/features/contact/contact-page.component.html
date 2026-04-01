@@ -1,0 +1,64 @@
+@let profile = portfolioData.profile();
+
+<section class="page-section">
+  <header class="page-head">
+    <span class="eyebrow">contact</span>
+    <h1 class="h-display">Let’s build something<br />that <span class="accent">ships.</span></h1>
+    @if (profile.availability) {
+      <p class="status"><span class="status__dot" aria-hidden="true"></span>{{ profile.availability }}</p>
+    }
+  </header>
+
+  @if (profile.email) {
+    <div class="mail" appReveal>
+      <p class="kicker">fastest route</p>
+      <a class="mail__address" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      <div class="mail__actions">
+        <a class="button button--primary button--lg" [href]="'mailto:' + profile.email">Write an email</a>
+        <button type="button" class="button button--lg" (click)="copyEmail()">
+          {{ copied() ? 'Copied ✓' : 'Copy address' }}
+        </button>
+        <span class="sr-only" aria-live="polite">{{ copied() ? 'Email address copied' : '' }}</span>
+      </div>
+    </div>
+  }
+
+  <app-hiring-summary appReveal />
+
+  <div class="channels">
+    @if (githubHref(); as github) {
+      <a class="channel panel" [href]="github" target="_blank" rel="noreferrer" appReveal appSpotlight>
+        <span class="icon-pill"><app-icon name="GH" /></span>
+        <span class="channel__label mono">github</span>
+        <span class="channel__value">{{ github.replace('https://', '') }}</span>
+      </a>
+    }
+    @if (profile.phone) {
+      <a class="channel panel" [href]="phoneHref()" appReveal [revealDelay]="80" appSpotlight>
+        <span class="icon-pill"><app-icon name="PH" /></span>
+        <span class="channel__label mono">phone</span>
+        <span class="channel__value">{{ profile.phone }}</span>
+      </a>
+    }
+    <a class="channel panel" [href]="profile.resumeHref" download appReveal [revealDelay]="160" appSpotlight>
+      <span class="icon-pill"><app-icon name="CV" /></span>
+      <span class="channel__label mono">résumé</span>
+      <span class="channel__value">Download PDF</span>
+    </a>
+    @if (profile.location) {
+      <div class="channel panel" appReveal [revealDelay]="240">
+        <span class="icon-pill"><app-icon name="LO" /></span>
+        <span class="channel__label mono">based in</span>
+        <span class="channel__value">{{ profile.location }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="ask panel" appReveal>
+    <div>
+      <h2 class="h-section">Not ready to email yet?</h2>
+      <p class="lede">Ask my AI anything first: availability, the stack, how I’d approach your project.</p>
+    </div>
+    <button type="button" class="button button--light button--lg" (click)="drawer.open()">Ask my AI</button>
+  </div>
+</section>

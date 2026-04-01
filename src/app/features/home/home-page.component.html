@@ -1,0 +1,207 @@
+@let profile = portfolioData.profile();
+
+<!-- Hero -->
+<section class="hero container" appSpotlight>
+  <!-- three.js particle field; loads once the page is idle so it never delays first paint. -->
+  @defer (on idle) {
+    <app-hero-scene />
+  }
+
+  <div class="hero__copy">
+    <span class="eyebrow hero__badge">open to product &amp; platform roles · {{ profile.location || 'Atlanta, USA' }}</span>
+    <h1 class="hero__title">
+      I ship the product <span class="hero__accent">and</span> the platform it runs on.
+    </h1>
+    <p class="hero__lede">
+      {{ yearsExperience() }}+ years building Angular apps, mobile apps and dashboards — and the AWS, Kubernetes and GitOps platforms behind them.
+    </p>
+    <div class="hero__actions">
+      <a class="button button--light button--lg" routerLink="/" fragment="work">See the work</a>
+      @if (profile.email) {
+        <a class="button button--ghost button--lg" [href]="'mailto:' + profile.email"><app-icon name="EM" />Email me</a>
+      }
+      <a class="button button--ghost button--lg" [href]="profile.resumeHref" download><app-icon name="download" />Download CV</a>
+    </div>
+    <!-- What I'm working on right now; keep it current. -->
+    <p class="hero__now mono">
+      <span class="hero__now-dot" aria-hidden="true"></span>
+      <span class="hero__now-label">now</span>
+      building AI developer tooling: self-hosted LLMs, MCP and evals
+    </p>
+  </div>
+
+  @boundary {
+    <app-command-palette class="hero__palette" />
+  } @error (let retry = $reset) {
+    <div class="term term--warn hero__palette" role="alert">
+      <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>ask-naren — AI assistant</span></div>
+      <div class="term__body">
+        <p class="term__kicker">assistant offline</p>
+        <p class="term__copy">The AI assistant couldn’t load right now. Everything else on the site still works, or reach me directly.</p>
+        <div class="term__actions">
+          <button type="button" class="button button--primary" (click)="retry()">Try again</button>
+          @if (profile.email) {
+            <a class="button" [href]="'mailto:' + profile.email">Email me</a>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</section>
+
+<!-- Metrics -->
+<section class="metrics" aria-label="Highlights">
+  <div class="metrics__inner container">
+    <div class="metric" appReveal>
+      <span class="metric__value" [appCountUp]="yearsExperience()" suffix="+"></span>
+      <span class="metric__label mono">years shipping</span>
+    </div>
+    @for (item of highlights; track item.label; let index = $index) {
+      <div class="metric" appReveal [revealDelay]="(index + 1) * 80">
+        <span class="metric__value" [class.metric__value--accent]="item.accent" [appCountUp]="item.value" [suffix]="item.suffix ?? ''"></span>
+        <span class="metric__label mono">{{ item.label }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Marquee -->
+@if (marquee().length) {
+  <div class="marquee" aria-label="Tools and technologies">
+    <div class="marquee__track">
+      @for (pass of [0, 1]; track pass) {
+        <ul class="marquee__list" [attr.aria-hidden]="pass === 1 ? 'true' : null">
+          @for (item of marquee(); track item) {
+            <li class="mono">{{ item }}</li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+}
+
+<!-- Testimonials (hidden until real quotes exist) -->
+<div class="container"><app-testimonials /></div>
+
+<!-- Recruiter summary -->
+<section class="container summary-wrap" appReveal>
+  <app-hiring-summary />
+</section>
+
+<!-- The stack: the 3D model, then the three layers it shows -->
+<section class="section container stack">
+  <header class="section__head" appReveal>
+    <h2 class="section__title">Three layers,<br />one engineer.</h2>
+    <p class="section__aside">
+      Most teams split these across three hires. I build all of them, from the apps in people’s pockets down to the cloud underneath. Watch the
+      stack assemble, then follow the requests through it.
+    </p>
+  </header>
+  @defer (on viewport) {
+    <app-stack-scene />
+  } @placeholder {
+    <div class="stack__placeholder" aria-hidden="true"></div>
+  }
+  <div class="lanes stack__lanes">
+    @for (lane of lanes(); track lane.key; let index = $index) {
+      <article class="lane" [attr.data-lane]="lane.key" appReveal [revealDelay]="index * 110" appSpotlight>
+        <div class="lane__top">
+          <span class="icon-badge" aria-hidden="true"><app-icon [name]="laneIcons[lane.key]" /></span>
+          <span class="lane__index mono">{{ lane.index }}</span>
+        </div>
+        <h3>{{ lane.title }}</h3>
+        <p class="lane__tagline">{{ lane.tagline }}</p>
+        <p class="lane__copy">{{ lane.copy }}</p>
+        <!-- The headline tools only; the full list lives on the Skills page. -->
+        <ul class="lane__tags">
+          @for (capability of lane.capabilities.slice(0, maxLaneTags); track capability) {
+            <li class="tag"><app-tech-logo [tech]="capability" />{{ capability }}</li>
+          }
+          @if (lane.capabilities.length > maxLaneTags) {
+            <li><a class="tag lane__more" routerLink="/skills">+{{ lane.capabilities.length - maxLaneTags }} more</a></li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- Work -->
+<section id="work" class="section container">
+  <header class="section__head" appReveal>
+    <h2 class="section__title">Selected work</h2>
+    <a class="section__link" routerLink="/projects">All {{ projectCount() }} projects →</a>
+  </header>
+
+  @if (platformProject(); as platform) {
+    <article class="case" appReveal appSpotlight>
+      <div class="case__copy">
+        <span class="case__eyebrow mono">{{ platform.category }} · {{ platform.client }}</span>
+        <h3>{{ platform.title }}</h3>
+        <p>{{ platform.shortDescription }}</p>
+        <div class="case__tags">
+          @for (tech of platform.techStack.slice(0, 8); track tech) {
+            <span class="tag"><app-tech-logo [tech]="tech" />{{ tech }}</span>
+          }
+        </div>
+        <a class="case__more mono" routerLink="/work/platform">Read the case study →</a>
+      </div>
+      <div class="case__terminal mono" aria-label="Platform summary">
+        <p><span class="case__prompt">$</span> terragrunt run-all plan</p>
+        @for (line of terminalLines; track line.key) {
+          <p class="case__line">
+            <span class="case__key">{{ line.key }}</span>
+            <span class="case__dots" aria-hidden="true"></span>
+            <span [class.case__ok]="line.ok">{{ line.value }}</span>
+          </p>
+        }
+        <p><span class="case__prompt">$</span> naren onboard --spec app.yaml</p>
+        <p class="case__line"><span>new app live from one spec</span><span class="case__cursor" aria-hidden="true"></span></p>
+      </div>
+    </article>
+  }
+
+  <div class="work-grid">
+    @for (project of featuredProjects(); track project.id; let index = $index) {
+      @boundary {
+        <app-project-card [project]="project" appReveal [revealDelay]="(index % 3) * 90" (opened)="selectedProject.set($event)" />
+      } @error {
+        <div class="term term--danger card-fallback" role="note">
+          <p class="term__kicker">render error</p>
+          <p class="term__copy">{{ project.title }} couldn’t be displayed.</p>
+        </div>
+      }
+    }
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="section container timeline">
+  <h2 class="section__title timeline__title" appReveal>From pixels<br />to pods.</h2>
+  <ol class="timeline__list">
+    @for (item of experience(); track item.id; let first = $first) {
+      <li class="timeline__item" appReveal>
+        <span class="timeline__when mono" [class.timeline__when--now]="first">{{ item.duration }}</span>
+        <div class="timeline__body">
+          <strong>{{ item.role }}@if (item.company) { · {{ item.company }}}</strong>
+          <p>{{ item.summary }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</section>
+
+<!-- CTA -->
+<section class="container cta-wrap">
+  <div class="cta" appReveal>
+    <h2>Let’s build something<br />that ships.</h2>
+    <div class="cta__actions">
+      @if (profile.email) {
+        <a class="button button--lg cta__primary" [href]="'mailto:' + profile.email">Email me</a>
+      }
+      <a class="button button--lg cta__secondary" routerLink="/contact">More ways to reach me</a>
+    </div>
+  </div>
+</section>
+
+<app-project-dialog [project]="selectedProject()" (closed)="selectedProject.set(null)" />

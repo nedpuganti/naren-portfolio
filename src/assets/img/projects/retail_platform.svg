@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1728 968" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#131c33"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#5b6b8c"/>
+    </marker>
+  </defs>
+  <rect width="1728" height="968" fill="url(#bg)"/>
+
+  <text x="96" y="232" fill="#e6ecf7" font-size="56" font-weight="700">Retail Cloud Platform</text>
+  <text x="96" y="282" fill="#8fa0bf" font-size="28">GitOps on AWS · 8 accounts · 4 EKS clusters · 107 services</text>
+
+  <!-- Git -->
+  <rect x="96" y="420" width="260" height="150" rx="18" fill="#1a2440" stroke="#33415f" stroke-width="2"/>
+  <text x="226" y="485" fill="#e6ecf7" font-size="30" font-weight="600" text-anchor="middle">Git</text>
+  <text x="226" y="525" fill="#8fa0bf" font-size="22" text-anchor="middle">Terraform · Helm</text>
+
+  <!-- Hub -->
+  <rect x="520" y="380" width="340" height="230" rx="18" fill="#1d2b52" stroke="#4c7dff" stroke-width="3"/>
+  <text x="690" y="460" fill="#e6ecf7" font-size="32" font-weight="600" text-anchor="middle">Platform hub</text>
+  <text x="690" y="505" fill="#9db7ff" font-size="24" text-anchor="middle">ArgoCD · Jenkins</text>
+  <text x="690" y="545" fill="#8fa0bf" font-size="22" text-anchor="middle">Nx cache · base images</text>
+
+  <!-- Spokes -->
+  <g font-size="28" font-weight="600" text-anchor="middle">
+    <rect x="1080" y="250" width="300" height="120" rx="18" fill="#1a2440" stroke="#33415f" stroke-width="2"/>
+    <text x="1230" y="300" fill="#e6ecf7">dev</text>
+    <text x="1230" y="340" fill="#8fa0bf" font-size="22" font-weight="400">EKS</text>
+    <rect x="1080" y="435" width="300" height="120" rx="18" fill="#1a2440" stroke="#33415f" stroke-width="2"/>
+    <text x="1230" y="485" fill="#e6ecf7">qa</text>
+    <text x="1230" y="525" fill="#8fa0bf" font-size="22" font-weight="400">EKS</text>
+    <rect x="1080" y="620" width="300" height="120" rx="18" fill="#1a2440" stroke="#2fbf8a" stroke-width="2"/>
+    <text x="1230" y="670" fill="#e6ecf7">prod</text>
+    <text x="1230" y="710" fill="#8fa0bf" font-size="22" font-weight="400">EKS</text>
+  </g>
+
+  <g stroke="#5b6b8c" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M356 495H510"/>
+    <path d="M860 450C960 450 980 310 1070 310"/>
+    <path d="M860 495H1070"/>
+    <path d="M860 540C960 540 980 680 1070 680"/>
+  </g>
+
+  <text x="96" y="880" fill="#5b6b8c" font-size="22">Control Tower · Identity Center SSO · Terraform drift checks · Prometheus · Grafana · Loki</text>
+</svg>

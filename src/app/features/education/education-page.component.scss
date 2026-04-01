@@ -1,0 +1,199 @@
+.schools {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.school {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding: 28px 32px;
+  transition:
+    transform 240ms var(--ease-out),
+    border-color 240ms ease;
+
+  &:hover {
+    transform: translateX(6px);
+    border-color: var(--surface-border-strong);
+  }
+}
+
+.school__year {
+  color: var(--surface-border-strong);
+  font-size: 64px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transition: color 240ms ease;
+}
+
+.school:hover .school__year,
+.school--top .school__year {
+  color: var(--accent-text);
+}
+
+.school__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+
+  h2 {
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+.school__meta {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.school__where {
+  color: var(--text-secondary);
+  font-size: 17px;
+
+  a {
+    position: relative;
+    z-index: 2;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--surface-border-strong);
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--accent-text);
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .school {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 20px;
+  }
+
+  .school__year {
+    font-size: 44px;
+  }
+}
+
+.school__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.school__role {
+  padding: 4px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent-text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.school__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+
+  li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: var(--accent-text);
+      font-family: var(--font-mono);
+      content: '→';
+    }
+  }
+}
+
+.school__focus {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+/* ------------------------------------------------ beyond the classroom */
+.activities {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: clamp(56px, 8vw, 96px);
+}
+
+.activities__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+
+  h3 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+}
+
+.activity__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  span + span::before {
+    margin-right: 10px;
+    content: '·';
+  }
+}
+
+.activity__year {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.activity__detail {
+  color: var(--text-secondary);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.school__icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  color: var(--accent-text);
+  vertical-align: -2px;
+}

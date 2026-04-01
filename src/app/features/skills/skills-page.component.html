@@ -1,0 +1,89 @@
+<section class="page-section">
+  <header class="page-head">
+    <span class="eyebrow">stack map</span>
+    <h1 class="h-display">From the pixel<br />to the pod.</h1>
+    <p class="lede">Angular is home base. Kubernetes, Terraform and AI are where I’ve gone deepest lately.</p>
+  </header>
+
+  <!-- Core stack: what each skill is proven by, not a self-scored percentage. -->
+  <section class="core" aria-labelledby="core-title">
+    <div class="core__head">
+      <h2 id="core-title" class="kicker">core stack · self-rated</h2>
+      <p class="core__scale mono">10 could teach it · 8 lead it on my own · 6 productive with references · 4 working knowledge</p>
+    </div>
+    <div class="core__grid">
+      @for (skill of core(); track skill.name; let index = $index) {
+        <article class="core__card panel" appReveal [revealDelay]="(index % 4) * 70" appSpotlight>
+          <div class="core__top">
+            <span class="core__logo" aria-hidden="true">
+              @if (isTechLogo(skill.icon)) {
+                <app-tech-logo [logo]="skill.icon" />
+              } @else {
+                <app-icon [name]="skill.icon" />
+              }
+            </span>
+            @if (skill.rating !== null) {
+              <span class="core__rating mono" [attr.aria-label]="'Self-rated ' + skill.rating + ' out of 10'">
+                <strong>{{ skill.rating }}</strong>/10
+              </span>
+            }
+          </div>
+          <h3>{{ skill.name }}</h3>
+          @if (skill.segments.length) {
+            <span class="core__bar" aria-hidden="true">
+              @for (segment of skill.segments; track $index) {
+                <i [class]="'core__seg core__seg--' + segment"></i>
+              }
+            </span>
+          }
+          <p class="core__proof">{{ skill.proof }}</p>
+          <ul class="core__tools">
+            @for (tool of skill.tools; track tool) {
+              <li class="tag"><app-tech-logo [tech]="tool" />{{ tool }}</li>
+            }
+          </ul>
+          @if (skill.queryParams && skill.projectCount > 0) {
+            <a class="core__link mono" routerLink="/projects" [queryParams]="skill.queryParams">
+              {{ skill.projectCount === 1 ? 'See the project' : 'See ' + skill.projectCount + ' projects' }} →
+            </a>
+          }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- Everything else, one compact line per area. -->
+  <section class="toolbox" aria-labelledby="toolbox-title">
+    <div class="toolbox__head" appReveal>
+      <h2 id="toolbox-title" class="h-section">The rest of the toolbox</h2>
+      <p class="mono">{{ toolCount() }} tools I reach for</p>
+    </div>
+    <div class="toolbox__groups">
+      @for (group of toolbox(); track group.title; let index = $index) {
+        <section class="toolbox__group" appReveal [revealDelay]="index * 80">
+          <h3 class="kicker toolbox__title"><app-icon [name]="group.icon" />{{ group.title }}</h3>
+          <dl>
+            @for (area of group.areas; track area.id) {
+              <div class="toolbox__row">
+                <dt>{{ area.title }}</dt>
+                <dd>
+                  @for (tool of area.capabilities; track tool; let last = $last) {
+                    <span>{{ tool }}</span>
+                    @if (!last) {
+                      <span class="toolbox__sep" aria-hidden="true">·</span>
+                    }
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+        </section>
+      }
+    </div>
+  </section>
+
+  <div class="skills-cta" appReveal>
+    <p>Curious how I’d use one of these on your stack?</p>
+    <button type="button" class="button button--primary button--lg" (click)="drawer.open()">Ask my AI</button>
+  </div>
+</section>

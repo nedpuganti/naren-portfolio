@@ -1,0 +1,85 @@
+@let profile = portfolioData.profile();
+
+<section class="page-section">
+  <div class="intro">
+    <figure class="intro__photo">
+      <img [src]="profile.avatarImage" [alt]="'Portrait of ' + profile.name" />
+      <figcaption class="mono">{{ profile.location }}</figcaption>
+    </figure>
+
+    <div class="page-head intro__copy">
+      <span class="eyebrow">about</span>
+      <h1 class="h-display">Hi, I’m {{ profile.firstName || 'Naren' }}.</h1>
+      <p class="intro__short">{{ profile.shortBio }}</p>
+      @if (profile.longBio) {
+        <p class="lede">{{ profile.longBio }}</p>
+      }
+      <div class="intro__actions">
+        <a class="button button--primary button--lg" routerLink="/contact">Work with me</a>
+        <a class="button button--lg" [href]="profile.resumeHref" download>Download CV</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="whoami panel mono" appReveal aria-label="Quick facts">
+    <p><span class="whoami__prompt">$</span> naren --whoami</p>
+    @for (fact of facts(); track fact.key) {
+      <p class="whoami__line">
+        <span class="whoami__key">{{ fact.key }}</span>
+        <span [class.whoami__accent]="fact.accent">{{ fact.value }}</span>
+      </p>
+    }
+  </div>
+
+  @if (profile.story.length) {
+    <section class="story" appReveal aria-labelledby="story-title">
+      <div class="story__head">
+        <p class="kicker">in my own words</p>
+        <h2 id="story-title" class="h-section">The longer version.</h2>
+      </div>
+      <div class="story__body">
+        @for (paragraph of profile.story; track $index; let first = $first) {
+          <p [class.story__lead]="first">{{ paragraph }}</p>
+        }
+      </div>
+    </section>
+  }
+
+  <section class="principles">
+    <h2 class="h-section" appReveal>How I work</h2>
+    <div class="principles__grid">
+      @for (principle of principles; track principle.title; let index = $index) {
+        <article class="principle panel" appReveal [revealDelay]="index * 100" appSpotlight>
+          <div class="principle__top">
+            <span class="icon-badge" aria-hidden="true"><app-icon [name]="principle.icon" /></span>
+            <span class="principle__index mono">0{{ index + 1 }}</span>
+          </div>
+          <h3>{{ principle.title }}</h3>
+          <p>{{ principle.copy }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  @if (stats().length) {
+    <div class="stat-strip" appReveal>
+      @for (stat of stats(); track stat.label) {
+        <div class="stat-strip__item">
+          <span class="stat-strip__value" [appCountUp]="stat.value" [suffix]="stat.suffix"></span>
+          <span class="stat-strip__label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  }
+
+  @if (portfolioData.industries().length) {
+    <section class="industries" appReveal>
+      <h2 class="h-section">Industries I’ve shipped for</h2>
+      <ul>
+        @for (industry of portfolioData.industries(); track industry) {
+          <li>{{ industry }}</li>
+        }
+      </ul>
+    </section>
+  }
+</section>

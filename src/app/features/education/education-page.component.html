@@ -1,0 +1,79 @@
+<section class="page-section">
+  <header class="page-head">
+    <span class="eyebrow">education</span>
+    <h1 class="h-display">Where the<br />foundations came from.</h1>
+    <p class="lede">A Master’s in Computer Science in the US, built on an engineering degree in India, before thirteen years of shipping.</p>
+  </header>
+
+  <ol class="schools">
+    @for (item of portfolioData.education(); track item.id; let first = $first; let index = $index) {
+      <li class="school panel" [class.school--top]="first" appReveal [revealDelay]="index * 80" appSpotlight>
+        <span class="school__year" aria-hidden="true">{{ endYear(item.duration) }}</span>
+        <div class="school__body">
+          <p class="school__meta mono">
+            <app-icon class="school__icon" name="cap" />
+            {{ item.duration }}
+            @if (item.location) {
+              · {{ item.location }}
+            }
+          </p>
+          <h2>{{ item.degree }}</h2>
+          <p class="school__where">
+            @if (item.link) {
+              <a [href]="item.link" target="_blank" rel="noreferrer">{{ item.institution }} ↗</a>
+            } @else {
+              {{ item.institution }}
+            }
+          </p>
+          <div class="school__tags">
+            @if (item.summary) {
+              <span class="tag">{{ item.summary }}</span>
+            }
+            @for (role of item.roles; track role) {
+              <span class="school__role">{{ role }}</span>
+            }
+          </div>
+          @if (item.highlights.length) {
+            <ul class="school__highlights">
+              @for (highlight of item.highlights; track highlight) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+          }
+          @if (item.focusAreas.length) {
+            <div class="school__focus">
+              <p class="kicker">coursework</p>
+              <ul>
+                @for (area of item.focusAreas; track area) {
+                  <li class="tag">{{ area }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </li>
+        }
+  </ol>
+
+  @if (portfolioData.activities().length) {
+    <section class="activities" aria-labelledby="activities-title">
+      <p class="kicker">beyond the classroom</p>
+      <h2 id="activities-title" class="h-section">NCC, sport and martial arts.</h2>
+      <ol class="activities__list">
+        @for (activity of portfolioData.activities(); track activity.title; let index = $index) {
+          <li class="activity panel" appReveal [revealDelay]="index * 80" appSpotlight>
+            <span class="icon-badge" aria-hidden="true"><app-icon [name]="activityIcon(activity.kind)" /></span>
+            <p class="activity__meta mono">
+              <span class="activity__year">{{ activity.year }}</span>
+              @if (activity.kind) {
+                <span>{{ activity.kind }}</span>
+              }
+            </p>
+            <h3>{{ activity.title }}</h3>
+            <p class="activity__detail">{{ activity.detail }}</p>
+          </li>
+        }
+      </ol>
+    </section>
+  }
+</section>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Naren Edpuganti — Résumé</title>
+<!--
+  Source for src/assets/Naren_Edpuganti_CV.pdf. Edit here, then run: bash resume/build.sh
+  Keep in sync with portfolio-genai/src/data/experience-data.js (the website reads that).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0.45in 0.55in; }
+  :root {
+    --ink: #111418;
+    --body: #2c313a;
+    --muted: #5d6573;
+    --rule: #dcdfe5;
+    --accent: #3f6212;
+    --accent-soft: #eef5dc;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--body); font: 9.2pt/1.38 Inter, "Helvetica Neue", Arial, sans-serif; }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- header ---------- */
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16pt; padding-bottom: 10pt; border-bottom: 2pt solid var(--ink); }
+  h1 { color: var(--ink); font-size: 26pt; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .title { margin-top: 5pt; color: var(--accent); font-size: 11.5pt; font-weight: 600; }
+  .contact { text-align: right; font-size: 8.8pt; line-height: 1.6; color: var(--body); }
+  .contact b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 11pt; }
+  h2 { display: flex; align-items: center; gap: 8pt; margin-bottom: 7pt; color: var(--ink); font-size: 8.6pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  h2::after { flex: 1; height: 0.75pt; background: var(--rule); content: ""; }
+
+  .summary { font-size: 9.8pt; line-height: 1.5; }
+  .numbers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 9pt; border: 0.75pt solid var(--rule); border-radius: 5pt; overflow: hidden; }
+  .numbers div { padding: 6pt 8pt; border-right: 0.75pt solid var(--rule); }
+  .numbers div:last-child { border-right: 0; }
+  .numbers strong { display: block; color: var(--ink); font-size: 14pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .numbers span { color: var(--muted); font-size: 7.6pt; line-height: 1.25; }
+
+  /* ---------- roles ---------- */
+  .role { margin-bottom: 8pt; }
+  .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .role h3 { color: var(--ink); font-size: 11pt; font-weight: 700; }
+  .dates { flex-shrink: 0; color: var(--accent); font: 500 8.6pt "JetBrains Mono", Menlo, monospace; }
+  .org { margin-top: 1pt; color: var(--muted); font-size: 9pt; }
+  .org b { color: var(--body); font-weight: 600; }
+  .role-summary { margin-top: 4pt; }
+
+  .area { margin-top: 5pt; }
+  .area-title { break-after: avoid; }
+  .bullets li { break-inside: avoid; }
+  .area-title { color: var(--ink); font-size: 9.2pt; font-weight: 700; }
+  .area-title span { display: inline-block; min-width: 54pt; margin-right: 5pt; color: var(--accent); font: 500 8pt "JetBrains Mono", Menlo, monospace; }
+  .bullets li { position: relative; margin-top: 1.6pt; padding-left: 11pt; }
+  .bullets li::before { position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 700; content: "›"; }
+  .tech { margin-top: 5pt; font-size: 8.6pt; color: var(--muted); }
+  .tech b { color: var(--ink); font-weight: 600; }
+
+  .clients { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 16pt; margin-top: 5pt; }
+  .clients b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- projects ---------- */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 16pt; }
+  .project { break-inside: avoid; }
+  .project h3 { display: flex; justify-content: space-between; gap: 8pt; color: var(--ink); font-size: 9.6pt; font-weight: 700; }
+  .project h3 span { color: var(--muted); font-size: 8pt; font-weight: 500; }
+  .project p { margin-top: 1.5pt; font-size: 8.9pt; }
+  .project .stack { margin-top: 2pt; color: var(--accent); font: 500 7.6pt "JetBrains Mono", Menlo, monospace; }
+
+  /* ---------- skills ---------- */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 16pt; font-size: 8.9pt; }
+  .skills b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- bottom ---------- */
+  .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20pt; }
+  .edu li { break-inside: avoid; display: flex; justify-content: space-between; gap: 10pt; margin-bottom: 4pt; }
+  .edu b { color: var(--ink); font-weight: 600; }
+  .edu small { display: block; color: var(--muted); font-size: 8.6pt; }
+  .edu .dates { font-size: 8pt; }
+  .extra li { margin-bottom: 3pt; }
+  .extra b { color: var(--ink); font-weight: 600; }
+
+  section { break-inside: auto; }
+  h2 { break-after: avoid; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Naren Edpuganti</h1>
+    <p class="title">Senior Angular, Full-Stack &amp; Platform Engineer</p>
+  </div>
+  <div class="contact">
+    <b>narenedpuganti@gmail.com</b><br>
+    Atlanta, GA, USA · Open to remote, hybrid or on-site<br>
+    <a href="https://narenedpuganti.com">narenedpuganti.com</a> · <a href="https://github.com/nedpuganti">github.com/nedpuganti</a>
+  </div>
+</header>
+
+<section>
+  <h2>Profile</h2>
+  <p class="summary">
+    Product and platform engineer with 13+ years building end to end: Angular web and Ionic mobile apps on top,
+    Node.js/NestJS services in the middle, and the Kubernetes, GitOps and AWS platform underneath, run for 8+ years.
+    Lead engineer for c-store retail software, starting at Aboveo and growing with it into an enterprise retail SaaS
+    suite and cloud platform. Builds self-hosted AI (vLLM, MCP, RAG) and maintains the open-source <b>ngx-advanced-daterangepicker</b>.
+  </p>
+  <div class="numbers">
+    <div><strong>13+</strong><span>years building for the web</span></div>
+    <div><strong>18,000+</strong><span>commits across 210+ repos</span></div>
+    <div><strong>5</strong><span>apps on the Apple App Store</span></div>
+    <div><strong>8+</strong><span>years running cloud platforms</span></div>
+    <div><strong>64</strong><span>open-source releases on npm</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="role">
+    <div class="role-head">
+      <h3>Senior Angular / Full-Stack &amp; Platform Engineer</h3>
+      <span class="dates">Mar 2016 – Present</span>
+    </div>
+    <p class="org"><b>Allied Informatics Inc.</b> · Atlanta, GA · also titled <b>Digital Productivity Engineer (DPE)</b> · c-store retail technology</p>
+
+    <div class="area">
+      <p class="area-title">Aboveo: retail &amp; c-store suite</p>
+      <ul class="bullets">
+        <li>Built the Trunow rewards suite: consumer app and site, retailer and locations apps, the admin UI and the admin backend services.</li>
+        <li>Led Mercury|One and Mercury|One Inventory: c-store back office with real-time sales, pricing, transactions and SKU scanning, on the App Store.</li>
+        <li>Shipped the ScanData portal and SoldnPay UI for manufacturer scan-data programs, plus the financial portal, CRM sales and single sign-on.</li>
+      </ul>
+    </div>
+
+    <div class="area">
+      <p class="area-title">Retail SaaS (c-store): products &amp; platform</p>
+      <ul class="bullets">
+        <li>Created the main product monorepo (Angular UIs and NestJS APIs on shared libraries, Playwright end-to-end tests) and 10 more product repos: identity, HR, AI and events, among others.</li>
+        <li>Built the identity platform for every app: passkeys, OAuth with PKCE and DPoP, rotating refresh tokens, Entra SSO and access management.</li>
+        <li>AWS estate as code: a multi-account organisation on Control Tower, SSO-only, every resource adopted into Terraform without rebuilding a single one, daily drift checks.</li>
+        <li>EKS clusters run from one Argo CD hub, every service on one shared Helm chart with blue-green and canary rollouts; Jenkins CI/CD with Trivy, gitleaks, Semgrep and ZAP gates.</li>
+        <li>AI: a multi-agent software factory, gpt-oss-120b on vLLM on a DGX Spark, a store-data assistant (LibreChat, ClickHouse MCP server, Langfuse evals) and a docs RAG assistant.</li>
+      </ul>
+    </div>
+
+    <div class="area">
+      <p class="area-title">Other Allied Informatics projects</p>
+      <ul class="bullets">
+        <li>Large Angular applications and Nx monorepos (Storybook, Jest, Cypress, SonarQube) kept current across many Angular majors; passkey sign-in, NestJS services and websockets; financial-planning features such as itemized deductions.</li>
+        <li>Built and maintain alliedinformatics.com (Angular 22 on Cloudflare Workers, structured data and job postings for search) and other company websites and web apps, including a .NET C# and SQL Server app.</li>
+      </ul>
+    </div>
+
+    <p class="tech"><b>Stack:</b> Angular 9–22, TypeScript, RxJS, signals, Nx, PrimeNG, Material, Ionic, Capacitor, Node.js, NestJS, PostgreSQL, MongoDB, ClickHouse, AWS, GCP, EKS/GKE, Terraform, Argo CD, Helm, Jenkins, vLLM, MCP</p>
+  </div>
+
+  <div class="role">
+    <div class="role-head">
+      <h3>Open-Source Maintainer</h3>
+      <span class="dates">2018 – Present</span>
+    </div>
+    <p class="org"><b>ngx-advanced-daterangepicker · Portfolio GenAI</b></p>
+    <ul class="bullets">
+      <li><b>ngx-advanced-daterangepicker</b> (npm, 2020–2026): Angular Material date-range picker I built and maintain: presets; ISO, Date and Luxon outputs; built on Angular signals. 64 releases, about 2,650 downloads a year.</li>
+      <li><b>Portfolio GenAI</b>: the grounded Gemini assistant on narenedpuganti.com, on Cloudflare Workers.</li>
+    </ul>
+  </div>
+
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="skills">
+    <p><b>Frontend:</b> Angular 2–22 (signals, standalone, zoneless), TypeScript, RxJS, Nx, PrimeNG, Angular Material, Tailwind 4, Storybook, React 19, Astro</p>
+    <p><b>Mobile:</b> Ionic, Capacitor (iOS/Android), Apache Cordova, Flutter</p>
+    <p><b>Backend:</b> Node.js, NestJS 11, Express 5, REST/OpenAPI, WebSockets, Zod, Stripe</p>
+    <p><b>Data:</b> PostgreSQL, Drizzle, Prisma, ClickHouse, MongoDB, Redis, Kafka, Debezium, Flyway</p>
+    <p><b>Cloud:</b> AWS (Control Tower, EKS, Identity Center, CloudFront, WAF, Route 53, SES, Lambda), OpenTofu/Terraform, Terragrunt, eksctl, Cloudflare, GCP, NetBird</p>
+    <p><b>Kubernetes &amp; delivery:</b> Argo CD, Argo Rollouts, Helm, Jenkins, Karpenter, KEDA, Envoy Gateway, External Secrets, Velero, Docker</p>
+    <p><b>Observability:</b> Grafana, Prometheus, Loki, Tempo, Alloy, Thanos, Pyroscope, OpenTelemetry, Sentry, OpenReplay, OpenCost</p>
+    <p><b>Security &amp; quality:</b> Entra ID SSO, OAuth PKCE/DPoP, passkeys, Trivy, cosign, gitleaks, Semgrep, OWASP ZAP, DefectDojo, SonarQube, Kyverno, Falco</p>
+    <p><b>AI / LLM:</b> LibreChat, Langfuse, MCP servers, vLLM (gpt-oss-120b, Qwen2.5-VL), RAG, ChromaDB, Ollama, Gemini/OpenAI APIs, Claude Code agents</p>
+    <p><b>Testing:</b> Jest, Vitest, Playwright, Cypress, Cucumber, k6, Allure</p>
+  </div>
+</section>
+
+<section>
+  <div class="split">
+    <div>
+      <h2>Education</h2>
+      <ul class="edu">
+        <li><div><b>Master of Science, Computer Science</b><small>University of Tennessee at Chattanooga · Chattanooga, TN</small><small>Graduate research &amp; teaching assistant</small></div><span class="dates">2014 – 2015</span></li>
+        <li><div><b>B.Tech, Computer Science &amp; Engineering</b><small>S.R.K. Institute of Technology (JNTU Kakinada) · Vijayawada, India</small></div><span class="dates">2009 – 2013</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Additional</h2>
+      <ul class="extra">
+        <li><b>Languages:</b> English (professional), Telugu (native).</li>
+        <li><b>College &amp; early web projects (2013–2014):</b> TECHELON-2K13 and FU-GEN 2K13 tech-fest sites, the SRK Institute of Technology website, AbroadOne, Graduate India, YNOT Solutions, Premier Cosmetic Surgery and Inodaya Solar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

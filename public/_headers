@@ -1,0 +1,12 @@
+# Cloudflare static-asset headers. Applies to every file,
+# including the résumé PDF, which can't carry a <meta name="robots"> tag.
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai
+
+# Angular build output has a content hash in every file name (main-XXXX.js, styles-XXXX.css),
+# so these can be cached for a year; a new build gets new names. index.html stays uncached.
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.css
+  Cache-Control: public, max-age=31536000, immutable

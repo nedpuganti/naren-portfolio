@@ -1,0 +1,241 @@
+@let profile = portfolioData.profile();
+
+<section class="page-section">
+  <header class="page-head">
+    <span class="eyebrow">experience</span>
+    <h1 class="h-display">{{ portfolioData.yearsExperience() }} years,<br />both halves of the stack.</h1>
+    <p class="lede">
+      Ten years at Allied Informatics, centred on c-store retail technology: Aboveo's retail and rewards suite, then the retail SaaS product suite and the cloud platform underneath it.
+      About 18,000 commits across 210+ repos, plus open source.
+    </p>
+  </header>
+
+  <div class="stat-strip" appReveal>
+    <div class="stat-strip__item">
+      <span class="stat-strip__value" [appCountUp]="portfolioData.yearsExperience()" suffix="+"></span>
+      <span class="stat-strip__label">years shipping</span>
+    </div>
+    @for (stat of headlineStats(); track stat.label) {
+      <div class="stat-strip__item">
+        <span class="stat-strip__value">{{ stat.value }}</span>
+        <span class="stat-strip__label">{{ stat.label }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- Career map -->
+  @if (tracks().length) {
+    <section class="map panel" appReveal aria-labelledby="map-title">
+      <header class="map__head">
+        <h2 id="map-title" class="map__title">Career map</h2>
+        <ul class="map__legend mono" aria-label="Legend">
+          <li><span class="swatch swatch--client"></span>employment</li>
+          <li><span class="swatch swatch--own"></span>open source &amp; projects</li>
+        </ul>
+      </header>
+
+      <div class="map__scroll">
+        <div class="map__grid" [style.--years]="axis().years.length">
+          <div class="map__years mono" aria-hidden="true">
+            @for (year of axis().years; track year) {
+              <span>{{ year }}</span>
+            }
+          </div>
+
+          <ol class="map__tracks">
+            @for (track of tracks(); track track.id; let index = $index) {
+              <li class="map__row">
+                <button
+                  type="button"
+                  class="bar"
+                  [class]="'bar bar--' + track.kind"
+                  [class.bar--current]="track.current"
+                  [class.bar--narrow]="track.narrow"
+                  [style.left.%]="track.left"
+                  [style.width.%]="track.width"
+                  [style.animation-delay.ms]="index * 70"
+                  [attr.aria-label]="track.label + ', ' + track.period"
+                  (click)="openTrack(track)"
+                >
+                  <span class="bar__label">{{ track.label }}</span>
+                  <span class="bar__period mono">{{ track.period }}</span>
+                </button>
+              </li>
+            }
+          </ol>
+        </div>
+      </div>
+      <p class="map__hint mono">
+        <span class="map__hint--narrow">Swipe to see every year · </span>Click a bar to jump to it.
+      </p>
+    </section>
+  }
+
+  <!-- Roles -->
+  @for (item of portfolioData.experience(); track item.id) {
+    <article class="role" [id]="'role-' + item.id" [class.role--current]="isCurrent(item.duration)">
+      <header class="role__head" appReveal>
+        <div class="role__title">
+          @if (item.duration) {
+          <p class="role__when mono">
+            {{ item.duration }}
+            @if (tenure(item.duration); as span) {
+              <span>· {{ span }}</span>
+            }
+            @if (isCurrent(item.duration)) {
+              <span class="role__badge">current</span>
+            }
+          </p>
+          }
+          <h2>{{ item.role }}</h2>
+          @if (item.otherTitles.length) {
+            <p class="role__also">
+              Also: @for (title of item.otherTitles; track title; let last = $last) {<span>{{ title }}</span>@if (!last) {, }}
+            </p>
+          }
+          @if (item.company || item.location) {
+          <p class="role__company">
+            {{ item.company }}
+            @if (item.location) {
+              <span>· {{ item.location }}</span>
+            }
+          </p>
+          }
+        </div>
+        <p class="role__summary">{{ item.summary }}</p>
+        @if (item.industries.length) {
+          <ul class="role__industries">
+            @for (industry of item.industries; track industry) {
+              <li>{{ industry }}</li>
+            }
+          </ul>
+        }
+      </header>
+
+      @if (item.areas.length) {
+        @let current = selectedArea(item);
+        <div class="explorer" [id]="'explorer-' + item.id" appReveal>
+          <div class="explorer__tabs" role="tablist" [attr.aria-label]="item.role + ' engagements'" (keydown)="onTabKeydown($event, item)">
+            @for (area of item.areas; track area.title; let index = $index) {
+              <button
+                type="button"
+                role="tab"
+                class="tab"
+                [id]="areaId(area.title) + '-tab'"
+                [class.tab--active]="isSelected(item, area)"
+                [class.tab--platform]="isPlatform(area.title)"
+                [attr.aria-selected]="isSelected(item, area)"
+                [attr.aria-controls]="'panel-' + item.id"
+                [attr.tabindex]="isSelected(item, area) ? 0 : -1"
+                (click)="select(item, area)"
+              >
+                <span class="tab__index mono">{{ index + 1 < 10 ? '0' : '' }}{{ index + 1 }}</span>
+                <span class="tab__body">
+                  <span class="tab__title">{{ area.title }}</span>
+                  @if (area.period) {
+                    <span class="tab__period mono">{{ area.period }}</span>
+                  }
+                </span>
+                @if (area.stats[0]; as lead) {
+                  <span class="tab__stat">{{ lead.value }}</span>
+                }
+              </button>
+            }
+          </div>
+
+          @if (current) {
+            @for (area of [current]; track area.title) {
+              <section
+                class="detail panel"
+                role="tabpanel"
+                [id]="'panel-' + item.id"
+                [attr.aria-labelledby]="areaId(area.title) + '-tab'"
+                [class.detail--platform]="isPlatform(area.title)"
+                appSpotlight
+              >
+                <header class="detail__head">
+                  <h3>{{ area.title }}</h3>
+                  @if (area.period) {
+                    <span class="detail__period mono">{{ area.period }}</span>
+                  }
+                </header>
+                @if (area.summary) {
+                  <p class="detail__summary">{{ area.summary }}</p>
+                }
+                @if (area.stats.length) {
+                  <dl class="detail__stats">
+                    @for (stat of area.stats; track stat.label) {
+                      <div>
+                        <dt>{{ stat.label }}</dt>
+                        <dd>{{ stat.value }}</dd>
+                      </div>
+                    }
+                  </dl>
+                }
+                <!-- First two bullets up front; the rest behind a toggle so the page scans quickly. -->
+                @let expanded = isExpanded(area.title);
+                <ul class="detail__bullets" [id]="areaId(area.title) + '-bullets'">
+                  @for (bullet of expanded ? area.bullets : area.bullets.slice(0, bulletPreview); track bullet; let index = $index) {
+                    <li [style.animation-delay.ms]="80 + index * 60">{{ bullet }}</li>
+                  }
+                </ul>
+                @if (area.bullets.length > bulletPreview) {
+                  <button
+                    type="button"
+                    class="detail__more mono"
+                    [attr.aria-expanded]="expanded"
+                    [attr.aria-controls]="areaId(area.title) + '-bullets'"
+                    (click)="toggleBullets(area.title)"
+                  >
+                    {{ expanded ? 'Show less' : 'Show ' + (area.bullets.length - bulletPreview) + ' more' }}
+                  </button>
+                }
+                @if (area.stack.length) {
+                  <ul class="detail__stack">
+                    @for (tech of area.stack; track tech) {
+                      <li class="tag"><app-tech-logo [tech]="tech" />{{ tech }}</li>
+                    }
+                  </ul>
+                }
+              </section>
+            }
+          }
+        </div>
+      }
+
+      @if (item.clients.length) {
+        <div class="clients">
+          @for (client of item.clients; track client.name; let index = $index) {
+            <article class="client panel" appReveal [revealDelay]="(index % 3) * 70" appSpotlight>
+              <h3>{{ client.name }}</h3>
+              <p>{{ client.summary }}</p>
+            </article>
+          }
+        </div>
+      }
+
+      @if (item.technologies.length) {
+        <div class="role__tech" appReveal>
+          <p class="kicker">stack</p>
+          <ul>
+            @for (tech of item.technologies; track tech) {
+              <li class="tag"><app-tech-logo [tech]="tech" />{{ tech }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </article>
+  }
+
+  <div class="exp-cta panel" appReveal>
+    <div>
+      <h2 class="h-section">The two-page version.</h2>
+      <p class="lede">Everything above as a PDF résumé, or ask my AI about any engagement.</p>
+    </div>
+    <div class="exp-cta__actions">
+      <a class="button button--primary button--lg" [href]="profile.resumeHref" download>Download résumé</a>
+      <button type="button" class="button button--lg" (click)="drawer.open()">Ask my AI</button>
+      <a class="button button--ghost button--lg" routerLink="/projects">See the projects</a>
+    </div>
+  </div>
+</section>
